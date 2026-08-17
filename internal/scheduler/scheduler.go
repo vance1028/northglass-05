@@ -11,10 +11,11 @@ import (
 // releasing overdue bookings, flagging pre-cooling non-compliance, and
 // reassigning delayed voyages. Each tick delegates to the application service.
 type Scheduler struct {
-	service *app.Service
-	tick    time.Duration
-	stop    chan struct{}
-	wg      sync.WaitGroup
+	service  *app.Service
+	tick     time.Duration
+	stop     chan struct{}
+	stopOnce sync.Once
+	wg       sync.WaitGroup
 }
 
 // New creates a scheduler that fires every tick.
@@ -50,8 +51,10 @@ func (s *Scheduler) RunOnce() {
 	_, _ = s.service.ReassignDelayedBookings()
 }
 
-// Stop signals the loop to exit and waits for it to drain.
+// Stop signals the loop to exit and waits for it to drain. It is safe to call
+// repeatedly and concurrently: the stop channel is closed exactly once, and
+// subsequent calls return immediately once the loop has drained.
 func (s *Scheduler) Stop() {
-	close(s.stop)
+	s.stopOnce.Do(func() { close(s.stop) })
 	s.wg.Wait()
 }
