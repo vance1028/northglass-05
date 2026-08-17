@@ -1,0 +1,5 @@
+{
+  "listen": ":49178",
+  "data_file": "data/state.json",
+  "scheduler_tick_seconds": 30
+}

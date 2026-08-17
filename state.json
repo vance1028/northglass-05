@@ -1,0 +1,58 @@
+{
+  "voyages": {
+    "V1": {
+      "id": "V1",
+      "route": "arctic",
+      "departure_at": "2026-09-01T08:00:00Z",
+      "eta": "2026-09-20T08:00:00Z",
+      "status": "scheduled",
+      "cabins": {
+        "C-ES": {
+          "id": "C-ES",
+          "cargo_type": "energy_storage",
+          "dg_class": "9",
+          "slots": [
+            {
+              "id": "S-1",
+              "cabin_id": "C-ES",
+              "dg_class": "9",
+              "status": "confirmed",
+              "booking_id": "B-1"
+            }
+          ]
+        }
+      },
+      "slots": {
+        "S-1": {
+          "id": "S-1",
+          "cabin_id": "C-ES",
+          "dg_class": "9",
+          "status": "confirmed",
+          "booking_id": "B-1"
+        }
+      },
+      "delayed": false
+    }
+  },
+  "bookings": {
+    "B-1": {
+      "id": "B-1",
+      "voyage_id": "V1",
+      "slot_id": "S-1",
+      "cabin_id": "C-ES",
+      "cargo_owner_id": "acme",
+      "cargo_type": "energy_storage",
+      "locked_at": "2026-08-17T05:02:52.030422858+08:00",
+      "deposit_paid_at": "2026-08-17T05:02:52.040158011+08:00",
+      "confirmed_at": "2026-08-17T05:02:52.040158011+08:00",
+      "status": "confirmed",
+      "pre_cooling_done": false,
+      "temp_curve_uploaded": false
+    }
+  },
+  "waitlist": null,
+  "temp_samples": {},
+  "temp_alerts": {},
+  "set_temps": {},
+  "eta_notifications": null
+}
